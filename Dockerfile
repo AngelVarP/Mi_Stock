@@ -27,5 +27,6 @@ RUN sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf
 
 # --- EL PASO QUE FALTABA ---
 # Ejecutar migraciones y encender Apache
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 # Al final del archivo, reemplaza el CMD por este "Combo de Limpieza":
 CMD php artisan route:clear && php artisan config:clear && php artisan view:clear && php artisan migrate --force && apache2-foreground
